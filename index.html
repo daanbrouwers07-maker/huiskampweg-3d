@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8aa8c0">
+<title>Huiskampweg 39 – begane grond in 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#8aa8c0;font-family:system-ui,-apple-system,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{display:block;touch-action:none}
+#bar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none;z-index:5}
+#bar .t{background:rgba(20,30,40,.72);color:#fff;padding:8px 12px;border-radius:12px;font-weight:600;font-size:15px}
+button{pointer-events:auto;background:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2);color:#123}
+button.active{background:#123;color:#fff}
+#help{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(20,30,40,.72);color:#fff;padding:8px 14px;border-radius:12px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:5}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7);display:none;pointer-events:none;z-index:6}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85)}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;z-index:4}
+#load{position:fixed;inset:0;background:#1c242c;color:#e8eef3;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;gap:14px}
+#load h1{font-size:22px;margin:0;font-weight:650}
+#load p{margin:0;opacity:.75}
+#barp{width:min(320px,80vw);height:8px;background:#33404a;border-radius:8px;overflow:hidden}
+#barp>i{display:block;height:100%;width:0;background:#e8eef3;border-radius:8px}
+#credit{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));right:10px;font-size:11px;color:rgba(255,255,255,.7);pointer-events:none;z-index:5;text-shadow:0 1px 2px #0008}
+body.video #bar,body.video #help,body.video #cross,body.video #credit,body.video #load{display:none}
+</style>
+</head>
+<body>
+<div id="load"><h1>Huiskampweg 39</h1><p>Het huis wordt opgebouwd…</p><div id="barp"><i id="barf"></i></div><p id="loadn">0%</p></div>
+<div id="bar">
+  <span class="t">Huiskampweg 39 · begane grond</span>
+  <button id="view">Bovenaanzicht</button>
+  <button id="tour">Rondleiding</button>
+  <button id="quality">Lichtere weergave</button>
+</div>
+<div id="help"></div>
+<div id="cross"></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="credit">Textures: Poly Haven (CC0) · Modellen: tevy.dev (CC0)</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
